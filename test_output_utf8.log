@@ -1,0 +1,454 @@
+﻿
+ RUN  v4.1.11 D:/GIET-Learnathon-5.0-main/GIET-Learnathon-5.0-main
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > login works for dummy student and warden accounts
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:05.140Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > login works for dummy student and warden accounts
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:05.185Z","action":"user_login","actorId":"war-1","role":"warden","outcome":"success"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > login works for dummy student and warden accounts 236ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > rejects invalid credentials
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:05.357Z","action":"user_login","outcome":"failure","reason":"Invalid credentials for email: student@example.test"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > rejects invalid credentials 201ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > current-user works after login and fails after logout
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:05.592Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > current-user works after login and fails after logout
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:05.597Z","action":"user_logout","actorId":"stu-1","outcome":"success"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > current-user works after login and fails after logout 206ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > student can create a grievance
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:05.770Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > student can create a grievance
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:05.772Z","action":"create_grievance","actorId":"stu-1","role":"student","resourceType":"grievance","resourceId":"GRV-0009","outcome":"success"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > student can create a grievance 166ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > student can retrieve a permitted grievance
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:05.926Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > student can retrieve a permitted grievance 152ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > student cannot access another studentΓÇÖs grievance
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:06.073Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > student cannot access another studentΓÇÖs grievance
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:06.075Z","action":"access_grievance","actorId":"stu-1","role":"student","resourceType":"grievance","resourceId":"GRV-0003","outcome":"failure","reason":"Student attempted to access another student's grievance"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > student cannot access another studentΓÇÖs grievance 149ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > warden can access management functionality
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:06.243Z","action":"user_login","actorId":"war-1","role":"warden","outcome":"success"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > warden can access management functionality 175ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > comments work for permitted users
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:06.400Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > comments work for permitted users 153ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > status changes work for wardens and are forbidden for students
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:06.552Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > status changes work for wardens and are forbidden for students
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:06.554Z","action":"update_grievance","actorId":"stu-1","role":"student","resourceType":"grievance","resourceId":"GRV-0001","outcome":"failure","reason":"unauthorized: student attempted to modify grievance status"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > status changes work for wardens and are forbidden for students
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:06.594Z","action":"user_login","actorId":"war-1","role":"warden","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > status changes work for wardens and are forbidden for students
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:06.596Z","action":"update_grievance_status","actorId":"war-1","role":"warden","resourceType":"grievance","resourceId":"GRV-0008","outcome":"success","reason":"Status transitioned to in_progress"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > attachment metadata and storage work
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:06.769Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > attachment metadata and storage work
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:06.771Z","action":"create_grievance","actorId":"stu-1","role":"student","resourceType":"grievance","resourceId":"GRV-0009","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > attachment metadata and storage work
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:06.783Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-5","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > attachment metadata and storage work
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:06.785Z","action":"download_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-5","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > attachment metadata and storage work
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:06.828Z","action":"user_login","actorId":"stu-2","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > attachment metadata and storage work
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:06.830Z","action":"access_grievance","actorId":"stu-2","role":"student","resourceType":"grievance","resourceId":"GRV-0009","outcome":"failure","reason":"Student attempted to access another student's grievance"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > status changes work for wardens and are forbidden for students 208ms
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > attachment metadata and storage work 217ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > rejects oversized and disallowed attachments
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:06.977Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > rejects oversized and disallowed attachments
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:06.985Z","action":"file_upload","outcome":"failure","reason":"Disallowed attachment MIME type: null"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > rejects oversized and disallowed attachments 171ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > lets a student edit their own open grievance but not a resolved one
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:07.148Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > lets a student edit their own open grievance but not a resolved one
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:07.150Z","action":"update_grievance","actorId":"stu-1","role":"student","resourceType":"grievance","resourceId":"GRV-0008","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > lets a student edit their own open grievance but not a resolved one
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:07.191Z","action":"user_login","actorId":"stu-2","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > lets a student edit their own open grievance but not a resolved one
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:07.193Z","action":"update_grievance","actorId":"stu-2","role":"student","resourceType":"grievance","resourceId":"GRV-0008","outcome":"failure","reason":"unauthorized: student attempted to update another student's grievance"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > lets a student edit their own open grievance but not a resolved one
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:07.239Z","action":"user_login","actorId":"stu-3","role":"student","outcome":"success"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > lets a student edit their own open grievance but not a resolved one 256ms
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > rejects unauthenticated grievance access 138ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > returns 404 for unknown grievance ids without leaking internals
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:07.577Z","action":"user_login","actorId":"war-1","role":"warden","outcome":"success"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > returns 404 for unknown grievance ids without leaking internals 211ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > student cannot view or write comments on another studentΓÇÖs grievance (BOLA comments test)
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:07.765Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > student cannot view or write comments on another studentΓÇÖs grievance (BOLA comments test)
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:07.767Z","action":"access_grievance","actorId":"stu-1","role":"student","resourceType":"grievance","resourceId":"GRV-0003","outcome":"failure","reason":"Student attempted to access another student's grievance"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > student cannot view or write comments on another studentΓÇÖs grievance (BOLA comments test)
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:07.768Z","action":"access_grievance","actorId":"stu-1","role":"student","resourceType":"grievance","resourceId":"GRV-0003","outcome":"failure","reason":"Student attempted to access another student's grievance"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > student cannot view or write comments on another studentΓÇÖs grievance (BOLA comments test) 164ms
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > rejects expired session tokens 105ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > automatically rehashes sha256 to scrypt on successful user login
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:07.985Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > automatically rehashes sha256 to scrypt on successful user login 161ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > hardens attachments uploads against malicious filenames and path traversal
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:08.183Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > hardens attachments uploads against malicious filenames and path traversal
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:08.204Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-5","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > hardens attachments uploads against malicious filenames and path traversal
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:08.207Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-6","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > hardens attachments uploads against malicious filenames and path traversal
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:08.213Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-7","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > hardens attachments uploads against malicious filenames and path traversal
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:08.221Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-8","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > hardens attachments uploads against malicious filenames and path traversal
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:08.228Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-9","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > hardens attachments uploads against malicious filenames and path traversal
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:08.232Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-10","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > ensures separate name assets for two identical filenames and prevents overwrite
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:08.405Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > ensures separate name assets for two identical filenames and prevents overwrite
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:08.409Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-5","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > ensures separate name assets for two identical filenames and prevents overwrite
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:08.411Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-6","outcome":"success"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > hardens attachments uploads against malicious filenames and path traversal 214ms
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > ensures separate name assets for two identical filenames and prevents overwrite 166ms
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > Production credential hardening checks > rejects startup in production mode if database contains default student/warden credentials 168ms
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > Production credential hardening checks > rejects startup in production mode with empty database if env variables are missing 106ms
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > Production credential hardening checks > rejects startup in production mode if configured env password matches default credentials 112ms
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > Production credential hardening checks > successfully provisions secure warden when empty database matches valid env variables in production 146ms
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > Production credential hardening checks > ensures error messages never leak production environment passwords 108ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Grievance boundary access controls matrix > enforces that Student A can access own but is blocked from Student B resource assets, while Warden retains full scope
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:09.205Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Grievance boundary access controls matrix > enforces that Student A can access own but is blocked from Student B resource assets, while Warden retains full scope
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:09.249Z","action":"user_login","actorId":"stu-2","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Grievance boundary access controls matrix > enforces that Student A can access own but is blocked from Student B resource assets, while Warden retains full scope
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:09.294Z","action":"user_login","actorId":"war-1","role":"warden","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Grievance boundary access controls matrix > enforces that Student A can access own but is blocked from Student B resource assets, while Warden retains full scope
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:09.297Z","action":"access_grievance","actorId":"stu-1","role":"student","resourceType":"grievance","resourceId":"GRV-0003","outcome":"failure","reason":"Student attempted to access another student's grievance"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Grievance boundary access controls matrix > enforces that Student A can access own but is blocked from Student B resource assets, while Warden retains full scope
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:09.298Z","action":"access_grievance","actorId":"stu-1","role":"student","resourceType":"grievance","resourceId":"GRV-0003","outcome":"failure","reason":"Student attempted to access another student's grievance"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > Grievance boundary access controls matrix > enforces that Student A can access own but is blocked from Student B resource assets, while Warden retains full scope 259ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Strict attachment validation checks > accepts and processes valid JPEG, PNG, GIF, and WebP uploads
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:09.461Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Strict attachment validation checks > accepts and processes valid JPEG, PNG, GIF, and WebP uploads
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:09.465Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-5","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Strict attachment validation checks > accepts and processes valid JPEG, PNG, GIF, and WebP uploads
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:09.467Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-6","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Strict attachment validation checks > accepts and processes valid JPEG, PNG, GIF, and WebP uploads
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:09.469Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-7","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Strict attachment validation checks > accepts and processes valid JPEG, PNG, GIF, and WebP uploads
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:09.472Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-8","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Strict attachment validation checks > accepts and processes valid JPEG, PNG, GIF, and WebP uploads
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:09.474Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-9","outcome":"success"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > Strict attachment validation checks > accepts and processes valid JPEG, PNG, GIF, and WebP uploads 194ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Strict attachment validation checks > rejects renamed unsupported files, fake signatures, and content/MIME mismatch
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:09.660Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Strict attachment validation checks > rejects renamed unsupported files, fake signatures, and content/MIME mismatch
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:09.662Z","action":"file_upload","outcome":"failure","reason":"Disallowed attachment MIME type: null"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Strict attachment validation checks > rejects renamed unsupported files, fake signatures, and content/MIME mismatch
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:09.663Z","action":"file_upload","outcome":"failure","reason":"Disallowed attachment MIME type: null"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > Strict attachment validation checks > rejects renamed unsupported files, fake signatures, and content/MIME mismatch 157ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Strict attachment validation checks > rejects empty and oversized files
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:09.821Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Strict attachment validation checks > rejects empty and oversized files
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:09.824Z","action":"file_upload","outcome":"failure","reason":"Disallowed attachment MIME type: null"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > Strict attachment validation checks > rejects empty and oversized files 165ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Session cookie security attributes > verifies that login session cookies are HttpOnly, SameSite=Lax, and Path=/
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:09.997Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > Session cookie security attributes > verifies that login session cookies are HttpOnly, SameSite=Lax, and Path=/ 171ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Session cookie security attributes > verifies that login session cookies include Secure flag when running under production env
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:10.161Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > Session cookie security attributes > verifies that login session cookies include Secure flag when running under production env 179ms
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > Secure password hashing checks > verifies that password hashes are not plaintext, not plain SHA-256, and salts differ 301ms
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > CORS and HTTP Security Headers checks > succeeds for trusted origin and blocks untrusted origin 103ms
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > CORS and HTTP Security Headers checks > ensures centralized HTTP security headers appear on responses 104ms
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > CORS and HTTP Security Headers checks > verifies HSTS headers appear in production mode 117ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Frontend/Backend data trust boundary and data isolation checks > verifies that malicious payloads (script/handler tags) in comments are parsed as strings and not executed, and multiline text is functional
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:10.963Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > Frontend/Backend data trust boundary and data isolation checks > verifies that malicious payloads (script/handler tags) in comments are parsed as strings and not executed, and multiline text is functional 176ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Frontend/Backend data trust boundary and data isolation checks > verifies that comments nested author objects do not expose sensitive fields
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:11.151Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > Frontend/Backend data trust boundary and data isolation checks > verifies that comments nested author objects do not expose sensitive fields 175ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Frontend/Backend data trust boundary and data isolation checks > verifies that localstorage modifications are rejected by server authority
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:11.309Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Frontend/Backend data trust boundary and data isolation checks > verifies that localstorage modifications are rejected by server authority
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:11.311Z","action":"update_grievance","actorId":"stu-1","role":"student","resourceType":"grievance","resourceId":"GRV-0008","outcome":"failure","reason":"unauthorized: student attempted to modify grievance status"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > Frontend/Backend data trust boundary and data isolation checks > verifies that localstorage modifications are rejected by server authority 170ms
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > Deployment & Environment Security Hardening > rejects database paths configured inside the static directory 2329ms
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > Deployment & Environment Security Hardening > rejects upload directories configured inside the static directory 2266ms
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > Deployment & Environment Security Hardening > enforces absolute path requirements for HOSTEL_DB_PATH 2731ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Security Audit Logging checks > verifies that login, logout, and unauthorized actions are logged under data/security.log
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:18.804Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Security Audit Logging checks > verifies that login, logout, and unauthorized actions are logged under data/security.log
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:18.844Z","action":"user_login","outcome":"failure","reason":"Invalid credentials for email: student@example.test"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Security Audit Logging checks > verifies that login, logout, and unauthorized actions are logged under data/security.log
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:18.846Z","action":"update_grievance","actorId":"stu-1","role":"student","resourceType":"grievance","resourceId":"GRV-0008","outcome":"failure","reason":"unauthorized: student attempted to modify grievance status"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Security Audit Logging checks > verifies that login, logout, and unauthorized actions are logged under data/security.log
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:18.847Z","action":"user_logout","actorId":"stu-1","outcome":"success"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > Security Audit Logging checks > verifies that login, logout, and unauthorized actions are logged under data/security.log 222ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > enforces student notification ownership server-side
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:19.029Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > enforces student notification ownership server-side
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:19.071Z","action":"user_login","actorId":"war-1","role":"warden","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > enforces student notification ownership server-side
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:19.072Z","action":"user_login","outcome":"failure","reason":"Invalid credentials for email: warden2@example.test"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > creates status change notification for student on warden update
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:19.237Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > creates status change notification for student on warden update
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:19.278Z","action":"user_login","actorId":"war-1","role":"warden","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > creates status change notification for student on warden update
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:19.280Z","action":"user_login","outcome":"failure","reason":"Invalid credentials for email: warden2@example.test"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > enforces student notification ownership server-side 216ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > creates status change notification for student on warden update
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:19.282Z","action":"update_grievance_status","actorId":"war-1","role":"warden","resourceType":"grievance","resourceId":"GRV-0004","outcome":"success","reason":"Status transitioned to in_progress"}
+
+ ├ù src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > creates status change notification for student on warden update 212ms
+   ΓåÆ expected undefined to be defined
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > creates comment notification appropriately to student and assignee
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:19.467Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > creates comment notification appropriately to student and assignee
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:19.528Z","action":"user_login","actorId":"war-1","role":"warden","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > creates comment notification appropriately to student and assignee
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:19.530Z","action":"user_login","outcome":"failure","reason":"Invalid credentials for email: warden2@example.test"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > creates comment notification appropriately to student and assignee
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:19.532Z","action":"access_grievance","actorId":"stu-1","role":"student","resourceType":"grievance","resourceId":"GRV-0004","outcome":"failure","reason":"Student attempted to access another student's grievance"}
+
+ ├ù src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > creates comment notification appropriately to student and assignee 249ms
+   ΓåÆ expected 403 to be 201 // Object.is equality
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > authorizes grievance assignment only for wardens, creating logs and notification
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:19.728Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > authorizes grievance assignment only for wardens, creating logs and notification
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:19.780Z","action":"user_login","actorId":"war-1","role":"warden","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > authorizes grievance assignment only for wardens, creating logs and notification
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:19.782Z","action":"user_login","outcome":"failure","reason":"Invalid credentials for email: warden2@example.test"}
+
+ ├ù src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > authorizes grievance assignment only for wardens, creating logs and notification 254ms
+   ΓåÆ expected 400 to be 200 // Object.is equality
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > prevents duplicate notifications and double writes when assignment is unmodified
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:19.995Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > prevents duplicate notifications and double writes when assignment is unmodified
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:20.043Z","action":"user_login","actorId":"war-1","role":"warden","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > prevents duplicate notifications and double writes when assignment is unmodified
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:20.046Z","action":"user_login","outcome":"failure","reason":"Invalid credentials for email: warden2@example.test"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > prevents duplicate notifications and double writes when assignment is unmodified
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:20.050Z","action":"assign_grievance","actorId":"war-1","role":"warden","resourceType":"grievance","resourceId":"GRV-0004","outcome":"success","reason":"Assigned to war-1"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > prevents duplicate notifications and double writes when assignment is unmodified 353ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > permits manual escalating to wardens with correct boundaries and notification distribution
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:20.381Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > permits manual escalating to wardens with correct boundaries and notification distribution
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:20.428Z","action":"user_login","actorId":"war-1","role":"warden","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > permits manual escalating to wardens with correct boundaries and notification distribution
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:20.430Z","action":"user_login","outcome":"failure","reason":"Invalid credentials for email: warden2@example.test"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > permits manual escalating to wardens with correct boundaries and notification distribution
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:20.436Z","action":"escalate_grievance","actorId":"war-1","role":"warden","resourceType":"grievance","resourceId":"GRV-0004","outcome":"success","reason":"Escalated from warden to head_warden"}
+
+ Γ£ô src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > permits manual escalating to wardens with correct boundaries and notification distribution 366ms
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > ensures system SLA checks execute automated escalations on idle tickets based on original timestamp
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:20.704Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > ensures system SLA checks execute automated escalations on idle tickets based on original timestamp
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:20.754Z","action":"user_login","actorId":"war-1","role":"warden","outcome":"success"}
+
+stdout | src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > ensures system SLA checks execute automated escalations on idle tickets based on original timestamp
+[SECURITY-AUDIT] {"timestamp":"2026-08-29T04:55:20.756Z","action":"user_login","outcome":"failure","reason":"Invalid credentials for email: warden2@example.test"}
+
+ ├ù src/server/app.test.ts > HostelGrievance API baseline > Notification, Assignment, and Escalation features > ensures system SLA checks execute automated escalations on idle tickets based on original timestamp 239ms
+   ΓåÆ expected 'warden' to be 'higher_authority' // Object.is equality
+node.exe : 
+At C:\Program Files\nodejs\npx.ps1:29 char:3
++   & $NODE_EXE $NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String 
+   ) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Tests 4 
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  src/server/app.test.ts > HostelGrievance API 
+baseline > Notification, Assignment, and Escalation 
+features > creates status change notification for 
+student on warden update
+AssertionError: expected undefined to be defined
+ Γ¥» src/server/app.test.ts:975:24
+    973|    const notifs = await notifRes.json();
+    974|    const statusNotif = notifs.data.find((n: 
+any) => n.type === 'statusΓÇª
+    975|    expect(statusNotif).toBeDefined();
+       |                        ^
+    976|    
+expect(statusNotif.message).toContain('status 
+updated to in_progresΓÇª
+    977|   });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ
+»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/4]ΓÄ»
+
+ FAIL  src/server/app.test.ts > HostelGrievance API 
+baseline > Notification, Assignment, and Escalation 
+features > creates comment notification 
+appropriately to student and assignee
+AssertionError: expected 403 to be 201 // Object.is 
+equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 201[39m
+[31m+ 403[39m
+
+ Γ¥» src/server/app.test.ts:994:37
+    992|     body: JSON.stringify({ body: 'This is a 
+test comment by student AaΓÇª
+    993|    });
+    994|    
+expect(studentCommentRes.status).toBe(201);
+       |                                     ^
+    995|
+    996|    const wardenNotifRes = await 
+app.request('/api/notifications', {
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ
+»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[2/4]ΓÄ»
+
+ FAIL  src/server/app.test.ts > HostelGrievance API 
+baseline > Notification, Assignment, and Escalation 
+features > authorizes grievance assignment only for 
+wardens, creating logs and notification
+AssertionError: expected 400 to be 200 // Object.is 
+equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 200[39m
+[31m+ 400[39m
+
+ Γ¥» src/server/app.test.ts:1024:29
+    1022|     body: JSON.stringify({ assigned_to: 
+'war-2' })
+    1023|    });
+    1024|    expect(assignRes.status).toBe(200);
+       |                             ^
+    1025|
+    1026|    const updatedGrievance = await 
+assignRes.json();
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ
+»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[3/4]ΓÄ»
+
+ FAIL  src/server/app.test.ts > HostelGrievance API 
+baseline > Notification, Assignment, and Escalation 
+features > ensures system SLA checks execute 
+automated escalations on idle tickets based on 
+original timestamp
+AssertionError: expected 'warden' to be 
+'higher_authority' // Object.is equality
+
+Expected: [32m"higher_authority"[39m
+Received: [31m"warden"[39m
+
+ Γ¥» src/server/app.test.ts:1117:50
+    1115|    });
+    1116|    const currentGrievance = await 
+currentRes.json();
+    1117|    expect(currentGrievance.data.escalationL
+evel).toBe('higher_authoritΓÇª
+       |                                             
+     ^
+    1118|   });
+    1119|  });
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ
+»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[4/4]ΓÄ»
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 44 passed (48)
+   Start at  10:25:04
+   Duration  16.47s (transform 189ms, setup 0ms, import 310ms, tests 15.80s, environment 0ms)
+

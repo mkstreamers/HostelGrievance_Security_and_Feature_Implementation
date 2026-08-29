@@ -1,0 +1,302 @@
+﻿
+> hostelgrievance@0.0.1 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90mD:/GIET-Learnathon-5.0-main/GIET-Learnathon-5.0-main[39m
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mlogin works for dummy student and warden accounts
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:28.589Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mlogin works for dummy student and warden accounts
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:28.635Z","action":"user_login","actorId":"war-1","role":"warden","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mrejects invalid credentials
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:28.781Z","action":"user_login","outcome":"failure","reason":"Invalid credentials for email: student@example.test"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mcurrent-user works after login and fails after logout
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:28.929Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mcurrent-user works after login and fails after logout
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:28.933Z","action":"user_logout","actorId":"stu-1","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mstudent can create a grievance
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:29.080Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mstudent can create a grievance
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:29.083Z","action":"create_grievance","actorId":"stu-1","role":"student","resourceType":"grievance","resourceId":"GRV-0009","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mstudent can retrieve a permitted grievance
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:29.227Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mstudent cannot access another studentΓÇÖs grievance
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:29.373Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mstudent cannot access another studentΓÇÖs grievance
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:29.375Z","action":"access_grievance","actorId":"stu-1","role":"student","resourceType":"grievance","resourceId":"GRV-0003","outcome":"failure","reason":"Student attempted to access another student's grievance"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mwarden can access management functionality
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:29.526Z","action":"user_login","actorId":"war-1","role":"warden","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mcomments work for permitted users
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:29.675Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mstatus changes work for wardens and are forbidden for students
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:29.822Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mstatus changes work for wardens and are forbidden for students
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:29.824Z","action":"update_grievance","actorId":"stu-1","role":"student","resourceType":"grievance","resourceId":"GRV-0001","outcome":"failure","reason":"unauthorized: student attempted to modify grievance status"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mstatus changes work for wardens and are forbidden for students
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:29.863Z","action":"user_login","actorId":"war-1","role":"warden","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mstatus changes work for wardens and are forbidden for students
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:29.865Z","action":"update_grievance_status","actorId":"war-1","role":"warden","resourceType":"grievance","resourceId":"GRV-0008","outcome":"success","reason":"Status transitioned to in_progress"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mattachment metadata and storage work
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:30.012Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mattachment metadata and storage work
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:30.014Z","action":"create_grievance","actorId":"stu-1","role":"student","resourceType":"grievance","resourceId":"GRV-0009","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mattachment metadata and storage work
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:30.021Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-5","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mattachment metadata and storage work
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:30.023Z","action":"download_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-5","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mattachment metadata and storage work
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:30.062Z","action":"user_login","actorId":"stu-2","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mattachment metadata and storage work
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:30.064Z","action":"access_grievance","actorId":"stu-2","role":"student","resourceType":"grievance","resourceId":"GRV-0009","outcome":"failure","reason":"Student attempted to access another student's grievance"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mrejects oversized and disallowed attachments
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:30.209Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mrejects oversized and disallowed attachments
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:30.217Z","action":"file_upload","outcome":"failure","reason":"Disallowed attachment MIME type: null"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mlets a student edit their own open grievance but not a resolved one
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:30.364Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mlets a student edit their own open grievance but not a resolved one
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:30.366Z","action":"update_grievance","actorId":"stu-1","role":"student","resourceType":"grievance","resourceId":"GRV-0008","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mlets a student edit their own open grievance but not a resolved one
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:30.406Z","action":"user_login","actorId":"stu-2","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mlets a student edit their own open grievance but not a resolved one
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:30.408Z","action":"update_grievance","actorId":"stu-2","role":"student","resourceType":"grievance","resourceId":"GRV-0008","outcome":"failure","reason":"unauthorized: student attempted to update another student's grievance"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mlets a student edit their own open grievance but not a resolved one
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:30.450Z","action":"user_login","actorId":"stu-3","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mreturns 404 for unknown grievance ids without leaking internals
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:30.712Z","action":"user_login","actorId":"war-1","role":"warden","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mstudent cannot view or write comments on another studentΓÇÖs grievance (BOLA comments test)
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:30.861Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mstudent cannot view or write comments on another studentΓÇÖs grievance (BOLA comments test)
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:30.862Z","action":"access_grievance","actorId":"stu-1","role":"student","resourceType":"grievance","resourceId":"GRV-0003","outcome":"failure","reason":"Student attempted to access another student's grievance"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mstudent cannot view or write comments on another studentΓÇÖs grievance (BOLA comments test)
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:30.864Z","action":"access_grievance","actorId":"stu-1","role":"student","resourceType":"grievance","resourceId":"GRV-0003","outcome":"failure","reason":"Student attempted to access another student's grievance"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mautomatically rehashes sha256 to scrypt on successful user login
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:31.074Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mhardens attachments uploads against malicious filenames and path traversal
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:31.260Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mhardens attachments uploads against malicious filenames and path traversal
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:31.264Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-5","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mhardens attachments uploads against malicious filenames and path traversal
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:31.267Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-6","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mhardens attachments uploads against malicious filenames and path traversal
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:31.273Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-7","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mhardens attachments uploads against malicious filenames and path traversal
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:31.277Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-8","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mhardens attachments uploads against malicious filenames and path traversal
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:31.280Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-9","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mhardens attachments uploads against malicious filenames and path traversal
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:31.284Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-10","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mensures separate name assets for two identical filenames and prevents overwrite
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:31.430Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mensures separate name assets for two identical filenames and prevents overwrite
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:31.434Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-5","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mensures separate name assets for two identical filenames and prevents overwrite
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:31.437Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-6","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mGrievance boundary access controls matrix[2m > [22m[2menforces that Student A can access own but is blocked from Student B resource assets, while Warden retains full scope
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:32.189Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mGrievance boundary access controls matrix[2m > [22m[2menforces that Student A can access own but is blocked from Student B resource assets, while Warden retains full scope
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:32.231Z","action":"user_login","actorId":"stu-2","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mGrievance boundary access controls matrix[2m > [22m[2menforces that Student A can access own but is blocked from Student B resource assets, while Warden retains full scope
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:32.272Z","action":"user_login","actorId":"war-1","role":"warden","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mGrievance boundary access controls matrix[2m > [22m[2menforces that Student A can access own but is blocked from Student B resource assets, while Warden retains full scope
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:32.274Z","action":"access_grievance","actorId":"stu-1","role":"student","resourceType":"grievance","resourceId":"GRV-0003","outcome":"failure","reason":"Student attempted to access another student's grievance"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mGrievance boundary access controls matrix[2m > [22m[2menforces that Student A can access own but is blocked from Student B resource assets, while Warden retains full scope
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:32.275Z","action":"access_grievance","actorId":"stu-1","role":"student","resourceType":"grievance","resourceId":"GRV-0003","outcome":"failure","reason":"Student attempted to access another student's grievance"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mStrict attachment validation checks[2m > [22m[2maccepts and processes valid JPEG, PNG, GIF, and WebP uploads
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:32.424Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mStrict attachment validation checks[2m > [22m[2maccepts and processes valid JPEG, PNG, GIF, and WebP uploads
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:32.429Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-5","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mStrict attachment validation checks[2m > [22m[2maccepts and processes valid JPEG, PNG, GIF, and WebP uploads
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:32.431Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-6","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mStrict attachment validation checks[2m > [22m[2maccepts and processes valid JPEG, PNG, GIF, and WebP uploads
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:32.434Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-7","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mStrict attachment validation checks[2m > [22m[2maccepts and processes valid JPEG, PNG, GIF, and WebP uploads
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:32.436Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-8","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mStrict attachment validation checks[2m > [22m[2maccepts and processes valid JPEG, PNG, GIF, and WebP uploads
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:32.437Z","action":"upload_attachment","actorId":"stu-1","role":"student","resourceType":"attachment","resourceId":"att-9","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mStrict attachment validation checks[2m > [22m[2mrejects renamed unsupported files, fake signatures, and content/MIME mismatch
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:32.588Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mStrict attachment validation checks[2m > [22m[2mrejects renamed unsupported files, fake signatures, and content/MIME mismatch
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:32.590Z","action":"file_upload","outcome":"failure","reason":"Disallowed attachment MIME type: null"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mStrict attachment validation checks[2m > [22m[2mrejects renamed unsupported files, fake signatures, and content/MIME mismatch
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:32.592Z","action":"file_upload","outcome":"failure","reason":"Disallowed attachment MIME type: null"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mStrict attachment validation checks[2m > [22m[2mrejects empty and oversized files
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:32.738Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mStrict attachment validation checks[2m > [22m[2mrejects empty and oversized files
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:32.740Z","action":"file_upload","outcome":"failure","reason":"Disallowed attachment MIME type: null"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mSession cookie security attributes[2m > [22m[2mverifies that login session cookies are HttpOnly, SameSite=Lax, and Path=/
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:32.888Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mSession cookie security attributes[2m > [22m[2mverifies that login session cookies include Secure flag when running under production env
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:33.033Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mFrontend/Backend data trust boundary and data isolation checks[2m > [22m[2mverifies that malicious payloads (script/handler tags) in comments are parsed as strings and not executed, and multiline text is functional
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:33.763Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mFrontend/Backend data trust boundary and data isolation checks[2m > [22m[2mverifies that comments nested author objects do not expose sensitive fields
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:33.908Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mFrontend/Backend data trust boundary and data isolation checks[2m > [22m[2mverifies that localstorage modifications are rejected by server authority
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:34.057Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mFrontend/Backend data trust boundary and data isolation checks[2m > [22m[2mverifies that localstorage modifications are rejected by server authority
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:34.059Z","action":"update_grievance","actorId":"stu-1","role":"student","resourceType":"grievance","resourceId":"GRV-0008","outcome":"failure","reason":"unauthorized: student attempted to modify grievance status"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mSecurity Audit Logging checks[2m > [22m[2mverifies that login, logout, and unauthorized actions are logged under data/security.log
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:40.102Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mSecurity Audit Logging checks[2m > [22m[2mverifies that login, logout, and unauthorized actions are logged under data/security.log
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:40.143Z","action":"user_login","outcome":"failure","reason":"Invalid credentials for email: student@example.test"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mSecurity Audit Logging checks[2m > [22m[2mverifies that login, logout, and unauthorized actions are logged under data/security.log
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:40.145Z","action":"update_grievance","actorId":"stu-1","role":"student","resourceType":"grievance","resourceId":"GRV-0008","outcome":"failure","reason":"unauthorized: student attempted to modify grievance status"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mSecurity Audit Logging checks[2m > [22m[2mverifies that login, logout, and unauthorized actions are logged under data/security.log
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:40.146Z","action":"user_logout","actorId":"stu-1","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mNotification, Assignment, and Escalation features[2m > [22m[2menforces student notification ownership server-side
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:40.294Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mNotification, Assignment, and Escalation features[2m > [22m[2menforces student notification ownership server-side
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:40.335Z","action":"user_login","actorId":"war-1","role":"warden","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mNotification, Assignment, and Escalation features[2m > [22m[2menforces student notification ownership server-side
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:40.376Z","action":"user_login","actorId":"war-2","role":"warden","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mNotification, Assignment, and Escalation features[2m > [22m[2mcreates status change notification for student on warden update
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:40.525Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mNotification, Assignment, and Escalation features[2m > [22m[2mcreates status change notification for student on warden update
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:40.566Z","action":"user_login","actorId":"war-1","role":"warden","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mNotification, Assignment, and Escalation features[2m > [22m[2mcreates status change notification for student on warden update
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:40.606Z","action":"user_login","actorId":"war-2","role":"warden","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mNotification, Assignment, and Escalation features[2m > [22m[2mcreates status change notification for student on warden update
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:40.608Z","action":"update_grievance_status","actorId":"war-1","role":"warden","resourceType":"grievance","resourceId":"GRV-0001","outcome":"success","reason":"Status transitioned to resolved"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mNotification, Assignment, and Escalation features[2m > [22m[2mcreates comment notification appropriately to student and assignee
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:40.775Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mNotification, Assignment, and Escalation features[2m > [22m[2mcreates comment notification appropriately to student and assignee
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:40.816Z","action":"user_login","actorId":"war-1","role":"warden","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mNotification, Assignment, and Escalation features[2m > [22m[2mcreates comment notification appropriately to student and assignee
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:40.857Z","action":"user_login","actorId":"war-2","role":"warden","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mNotification, Assignment, and Escalation features[2m > [22m[2mauthorizes grievance assignment only for wardens, creating logs and notification
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:41.007Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mNotification, Assignment, and Escalation features[2m > [22m[2mauthorizes grievance assignment only for wardens, creating logs and notification
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:41.048Z","action":"user_login","actorId":"war-1","role":"warden","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mNotification, Assignment, and Escalation features[2m > [22m[2mauthorizes grievance assignment only for wardens, creating logs and notification
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:41.090Z","action":"user_login","actorId":"war-2","role":"warden","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mNotification, Assignment, and Escalation features[2m > [22m[2mauthorizes grievance assignment only for wardens, creating logs and notification
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:41.093Z","action":"assign_grievance","actorId":"war-1","role":"warden","resourceType":"grievance","resourceId":"GRV-0001","outcome":"success","reason":"Assigned to war-2"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mNotification, Assignment, and Escalation features[2m > [22m[2mprevents duplicate notifications and double writes when assignment is unmodified
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:41.261Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mNotification, Assignment, and Escalation features[2m > [22m[2mprevents duplicate notifications and double writes when assignment is unmodified
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:41.301Z","action":"user_login","actorId":"war-1","role":"warden","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mNotification, Assignment, and Escalation features[2m > [22m[2mprevents duplicate notifications and double writes when assignment is unmodified
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:41.343Z","action":"user_login","actorId":"war-2","role":"warden","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mNotification, Assignment, and Escalation features[2m > [22m[2mprevents duplicate notifications and double writes when assignment is unmodified
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:41.345Z","action":"assign_grievance","actorId":"war-1","role":"warden","resourceType":"grievance","resourceId":"GRV-0001","outcome":"success","reason":"Assigned to war-1"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mNotification, Assignment, and Escalation features[2m > [22m[2mpermits manual escalating to wardens with correct boundaries and notification distribution
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:41.510Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mNotification, Assignment, and Escalation features[2m > [22m[2mpermits manual escalating to wardens with correct boundaries and notification distribution
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:41.551Z","action":"user_login","actorId":"war-1","role":"warden","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mNotification, Assignment, and Escalation features[2m > [22m[2mpermits manual escalating to wardens with correct boundaries and notification distribution
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:41.592Z","action":"user_login","actorId":"war-2","role":"warden","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mNotification, Assignment, and Escalation features[2m > [22m[2mpermits manual escalating to wardens with correct boundaries and notification distribution
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:41.595Z","action":"escalate_grievance","actorId":"war-1","role":"warden","resourceType":"grievance","resourceId":"GRV-0001","outcome":"success","reason":"Escalated from warden to head_warden"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mNotification, Assignment, and Escalation features[2m > [22m[2mensures system SLA checks execute automated escalations on idle tickets based on original timestamp
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:41.760Z","action":"user_login","actorId":"stu-1","role":"student","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mNotification, Assignment, and Escalation features[2m > [22m[2mensures system SLA checks execute automated escalations on idle tickets based on original timestamp
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:41.801Z","action":"user_login","actorId":"war-1","role":"warden","outcome":"success"}
+
+[90mstdout[2m | src/server/app.test.ts[2m > [22m[2mHostelGrievance API baseline[2m > [22m[2mNotification, Assignment, and Escalation features[2m > [22m[2mensures system SLA checks execute automated escalations on idle tickets based on original timestamp
+[22m[39m[SECURITY-AUDIT] {"timestamp":"2026-08-29T05:09:41.842Z","action":"user_login","actorId":"war-2","role":"warden","outcome":"success"}
+
+ [32mΓ£ô[39m src/server/app.test.ts [2m([22m[2m48 tests[22m[2m)[22m[33m 13445[2mms[22m[39m
+       [33m[2mΓ£ô[22m[39m rejects database paths configured inside the static directory [33m 1999[2mms[22m[39m
+       [33m[2mΓ£ô[22m[39m rejects upload directories configured inside the static directory [33m 1886[2mms[22m[39m
+       [33m[2mΓ£ô[22m[39m enforces absolute path requirements for HOSTEL_DB_PATH [33m 2012[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m48 passed[39m[22m[90m (48)[39m
+[2m   Start at [22m 10:39:27
+[2m   Duration [22m 14.16s[2m (transform 217ms, setup 0ms, import 367ms, tests 13.45s, environment 0ms)[22m
+
